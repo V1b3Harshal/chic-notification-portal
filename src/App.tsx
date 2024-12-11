@@ -7,6 +7,17 @@ import Index from "./pages/Index";
 
 const queryClient = new QueryClient();
 
+// Mock events data since we don't have a backend
+const mockEvents = [
+  {
+    type: "notification",
+    icon: "ph:bell",
+    date: new Date(),
+    title: "Welcome",
+    text: "Welcome to your dashboard",
+  }
+];
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -14,7 +25,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<Index events={mockEvents} />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

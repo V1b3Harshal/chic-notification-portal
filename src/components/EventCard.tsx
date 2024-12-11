@@ -1,6 +1,6 @@
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import TimeAgo from "javascript-time-ago";
 
 type EventCardProps = {
@@ -41,7 +41,7 @@ export const EventCard = ({ type, icon, date, title, text, linkTo, timeAgo }: Ev
   );
 
   if (linkTo) {
-    return <Link href={linkTo}>{content}</Link>;
+    return <Link to={linkTo}>{content}</Link>;
   }
 
   return content;
