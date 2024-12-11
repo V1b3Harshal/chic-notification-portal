@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
 import TimeAgo from "javascript-time-ago";
+import en from "javascript-time-ago/locale/en";
 import { EventCard } from "@/components/EventCard";
+
+// Register the English locale
+TimeAgo.addLocale(en);
 
 type Event = {
   type: string;
